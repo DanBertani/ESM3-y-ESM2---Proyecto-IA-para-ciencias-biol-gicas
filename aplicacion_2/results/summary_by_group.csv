@@ -1,0 +1,7 @@
+,esmfold_plddt,esmfold_plddt,esmfold_plddt,esmfold_ptm,esmfold_ptm,esmfold_ptm,crmsd_motif,crmsd_motif,crmsd_motif,esm2_pppl,esm2_pppl,esm2_pppl,identity_nearest,identity_nearest,identity_nearest,exp_hydrophobic_frac,exp_hydrophobic_frac,exp_hydrophobic_frac,jacobian_p_at_L2,jacobian_p_at_L2,jacobian_p_at_L2
+,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count
+group,,,,,,,,,,,,,,,,,,,,,
+esm2_baseline,0.684,0.063,2,0.25,0.075,2,26.47,5.776,2,2.492,0.099,2,0.194,0.015,2,0.389,0.087,2,0.0,,1
+esm3_cot,0.704,0.08,3,0.557,0.128,3,5.788,3.112,3,5.28,0.365,3,0.268,0.009,3,0.112,0.038,3,0.179,,1
+natural,0.388,0.034,3,0.332,0.011,3,,,0,17.045,0.568,3,0.99,0.005,3,0.183,0.057,3,0.052,,1
+random_mut,0.258,,1,0.117,,1,,,0,21.417,,1,0.292,,1,0.356,,1,0.0,,1

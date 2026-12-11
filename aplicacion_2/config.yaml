@@ -1,0 +1,48 @@
+# ===================== CONFIGURACIÓN DEL EXPERIMENTO =====================
+project: rfp_esm3
+
+reference:
+  # Estructura de una RFP de referencia (la descargas tú de RCSB; ver README).
+  pdb: data/reference_rfp.pdb
+  chain: A
+  # Secuencia madura de la RFP (FASTA de 1 secuencia; de UniProt/FPbase). Numeración 1-based.
+  fasta: data/reference_rfp.fasta
+  # Diferencia entre el número de residuo del PDB y el índice 1-based de la secuencia:
+  # indice_secuencia = numero_pdb + pdb_offset
+  pdb_offset: 0
+
+# Residuos "ancla" (1-based, índice de secuencia). SE LLENAN DESPUÉS DE CORRER 01_prepare_reference.py
+# y confirmar con literatura/alineamiento. Se les da identidad de aminoácido + coordenadas de esqueleto.
+anchors:
+  chromophore: []        # p.ej. los 3 residuos del cromóforo (en RFP tipo mCherry: M-Y-G)
+  catalytic: []          # residuos críticos del sitio activo (análogos de Arg96 y Glu222 de GFP)
+fragment_span: []        # [inicio, fin] del tramo estructural que se da como prompt (análogo a 58-71 de 1QY3)
+chromophore_middle: null # índice (1-based) del residuo central del cromóforo (Tyr66 en GFP); se usa para el control T→G
+
+generation:
+  backend: local                 # local | forge
+  model_local: esm3-sm-open-v1   # 1.4B. OJO: el artículo usó 7B (solo vía Forge)
+  model_forge: esm3-medium-2024-08
+  forge_token_env: ESM_API_KEY
+  length: null                   # null = longitud de la referencia
+  n_designs: 200
+  num_steps_structure: 8
+  num_steps_sequence: 8
+  temperature: 0.7
+  joint_rounds: 3                # rondas de optimización conjunta estructura<->secuencia
+  seed: 0
+  # filtros de la cadena de pensamiento (umbrales del artículo para éxito)
+  max_motif_crmsd: 1.5
+  min_ptm: 0.8
+
+evaluation:
+  esm2_model: facebook/esm2_t33_650M_UR50D   # el estudio de Zhang usó 3B (facebook/esm2_t36_3B_UR50D)
+  esmfold_model: facebook/esmfold_v1
+  natural_fps: data/natural_fps.fasta        # FPs naturales/ingenieriles (FPbase), el "mundo conocido"
+  n_random_controls: 50
+  contact_min_sep: 24
+  contact_dist: 10.0
+
+clock:
+  # CSV con columnas: species_a,species_b,mya,identity  (identidad de la FP entre pares de especies y MYA del ancestro común)
+  calibration_csv: data/clock_calibration.csv

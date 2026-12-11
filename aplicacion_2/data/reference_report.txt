@@ -1,0 +1,26 @@
+# Residuos no estándar en la cadena (candidatos a cromóforo):
+  res_id PDB=63  nombre=NRQ  -> índice de secuencia (aprox.)=63
+
+# Residuos estándar con algún átomo a < 4.5 Å del cromóforo (índice de secuencia, aa de la referencia):
+    39  Y  dmin=3.7 Å
+    41  G  dmin=3.7 Å
+    59  F  dmin=3.3 Å
+    60  D  dmin=2.9 Å
+    61  I  dmin=3.9 Å
+    62  L  dmin=1.3 Å
+    66  F  dmin=1.3 Å
+    67  X  dmin=3.2 Å
+    90  F  dmin=3.1 Å
+    92  W  dmin=3.0 Å
+   106  A  dmin=3.4 Å
+   117  L  dmin=4.4 Å
+   143  E  dmin=2.9 Å
+   145  N  dmin=3.4 Å
+   158  G  dmin=2.8 Å
+   160  S  dmin=4.1 Å
+   174  C  dmin=3.2 Å
+   197  V  dmin=3.3 Å
+   199  H  dmin=2.6 Å
+   213  V  dmin=3.6 Å
+   214  E  dmin=3.6 Å
+   215  Q  dmin=2.9 Å

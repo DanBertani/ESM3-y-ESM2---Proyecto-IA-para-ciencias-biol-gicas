@@ -1,0 +1,16 @@
+# Núcleo
+numpy
+scipy
+pandas
+matplotlib
+pyyaml
+biopython
+biotite
+# Modelos
+torch
+transformers>=4.40        # ESM-2 y ESMFold (HuggingFace)
+esm                       # paquete de EvolutionaryScale (ESM3). Ver README: el nombre del repo/paquete ha cambiado
+huggingface_hub
+# Opcional
+umap-learn                # UMAP (Fig. tipo 1E)
+scikit-learn

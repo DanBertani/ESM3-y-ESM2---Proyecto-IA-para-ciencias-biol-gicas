@@ -38,15 +38,14 @@ La estrategia se inspira en la generación del esmGFP de Hayes et al. (2025): se
 1. src/preparar_alineamiento.py
 2. notebooks/ESM3_1BK0.ipnyb
 
-### Secciones del notebook
-1. Preprocesamiento: Se obtiene la proteína y sus homólogos
-2. Conservación: Entropía por posición, % conservado, identidad media por pares; verifica que el motivo sea conservado
-3. Prompt: Fija identidad y coordenadas (N, CA, C) de los residuos catalíticos y enmascara el resto
-4. Generación: Estructura → filtro por cRMSD → secuencia → rondas de re-enmascarado y re-plegado
-5. Evaluación: cRMSD del motivo <1.5 Å, pTM >0.8, pLDDT >0.8
-6. Controles: Nativa (positivo) y secuencia barajada (negativo)
-7. Novedad: Identidad máxima contra homólogos naturales
-8. Gráficas
+## Metodología
+
+1. **Datos de referencia y homólogos**: obtención del motivo y construcción del alineamiento.
+2. **Análisis de conservación**: entropía por posición, aminoácido dominante e identidad media por pares.
+3. **Inferencia con ESM3**: el prompt fija identidad y coordenadas del esqueleto (N, CA, C) de los tres residuos y enmascara el resto. Primero se genera la estructura (se descartan las que pierden el motivo), luego la secuencia, y se aplican rondas de refinamiento por re-enmascarado.
+4. **Evaluación**: cada secuencia se pliega con ESM3. Se calculan pTM, pLDDT y el cRMSD del motivo (superposición de Kabsch). Los criterios de éxito siguen a Hayes et al.: cRMSD < 1.5 Å, pTM > 0.8 y pLDDT > 0.8.
+5. **Controles y análisis descriptivo**: secuencia nativa (control positivo) y barajada (control negativo), novedad respecto a homólogos y comparación del Top 5.
+
 
 ### Fuentes externas
 El modelo abierto es esm3-sm-open-v1 (1.4B). El artículo usó el 7B, que solo se ofrece por Forge (API, acceso beta). Documenta qué tamaño usaste: con 1.4B el resultado puede ser peor que el del artículo.

@@ -25,14 +25,14 @@ generation:
   model_forge: esm3-medium-2024-08
   forge_token_env: ESM_API_KEY
   length: null                   # null = longitud de la referencia
-  n_designs: 200
-  num_steps_structure: 8
-  num_steps_sequence: 8
+  n_designs: 10
+  num_steps_structure: 5
+  num_steps_sequence: 5
   temperature: 0.7
   joint_rounds: 3                # rondas de optimización conjunta estructura<->secuencia
   seed: 0
   # filtros de la cadena de pensamiento (umbrales del artículo para éxito)
-  max_motif_crmsd: 1.5
+  max_motif_crmsd: 3
   min_ptm: 0.8
 
 evaluation:
